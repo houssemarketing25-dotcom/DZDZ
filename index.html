@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landing Page</title>
+
+<style>
+/* الخلفية الكهربائية */
+body {
+    margin: 0;
+    font-family: Tahoma, Arial;
+    height: 100vh;
+    color: #fff;
+    text-align: center;
+    /* تدرج لوني كهربائي */
+    background: linear-gradient(135deg, #0ff, #8a2be2, #ff0040);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* طبقة الشفافيه */
+.overlay {
+    background: rgba(0, 0, 0, 0.4);
+    width: 90%;
+    max-width: 800px;
+    padding: 20px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* مكان الصورة */
+.placeholder-image {
+    width: 80%;
+    max-width: 600px;
+    height: 250px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px dashed #fff;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+    color: #fff;
+    font-size: 20px;
+}
+
+/* نص يشير للزر */
+.button-text {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #ffdd00;
+}
+
+/* المؤقت */
+.timer {
+    font-size: 32px;
+    margin: 15px 0;
+    color: #ff6200;
+}
+
+/* زر الدفع */
+.button {
+    background: #25D366;
+    color: white;
+    padding: 15px 40px;
+    font-size: 22px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #1ebe5d;
+}
+
+/* لجعل الصفحة متوافقة مع الجوال */
+@media (max-width: 500px) {
+    .placeholder-image {
+        height: 180px;
+        font-size: 16px;
+    }
+
+    .button {
+        font-size: 18px;
+        padding: 12px 30px;
+    }
+
+    .timer {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+    <!-- مكان الصورة -->
+    <div class="C:\Users\Admin\Desktop\Nouveau dossier\placeholder-image.png">
+    </div>
+
+    <!-- نص يشير للزر -->
+    <div class="button-text">
+         FORMATION VIP MARKETING COACH HOUSSEM
+    </div>
+
+    <!-- المؤقت -->
+    <div class="timer" id="countdown">72:00:00</div>
+
+    <!-- زر الدفع -->
+    <a class="button" href="https://chat.whatsapp.com/HzJsPwZu53g17hjfZRvhiN" target="_blank">
+        Click ici
+    </a>
+
+</div>
+
+<script>
+// مؤقت لمدة ساعة
+let time = 72 * 60 * 60; // 1 ساعة
+
+function startTimer() {
+    let hours = Math.floor(time / 3600);
+    let minutes = Math.floor((time % 3600) / 60);
+    let seconds = time % 60;
+
+    document.getElementById("countdown").innerHTML =
+        `${hours.toString().padStart(2, '0')}:` +
+        `${minutes.toString().padStart(2, '0')}:` +
+        `${seconds.toString().padStart(2, '0')}`;
+
+    if (time > 0) {
+        time--;
+    } else {
+        clearInterval(timerInterval);
+    }
+}
+
+let timerInterval = setInterval(startTimer, 1000);
+</script>
+
+</body>
+</html>
